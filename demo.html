@@ -529,6 +529,17 @@ a { color:var(--purple-l); text-decoration:none; }
 }
 @media (max-width: 900px) { .hide-sm { display: none !important; } }
 </style>
+<style id="demo-packaging-fixes">
+#sync-btn{display:none!important;}
+.nav-item[onclick*="upload"],.nav-item[onclick*="settings"]{display:none!important;}
+button[onclick*="clearAll"],button[onclick*="clearStaging"],button[onclick*="clearAllCalib"]{display:none!important;}
+div[onclick*="nav('upload'"]{display:none!important;}
+html,body{overflow-x:hidden;max-width:100vw;}
+.main{max-width:100vw;box-sizing:border-box;}
+.card{max-width:100%;overflow-x:auto;}
+table{max-width:100%;}
+@media(max-width:768px){.topbar{flex-wrap:wrap;height:auto;min-height:56px;padding-top:8px;padding-bottom:8px;}.kpi-value{font-size:28px!important;}}
+</style>
 </head>
 <body>
 <!-- DEMO BANNER -->
@@ -11583,6 +11594,28 @@ function updateCalibBadge() {
     { uid:'d010', date:'11 Jul 2026', time:'11:20', agent:'Mark Johnson', tl:'James Mitchell', proj:'Tech Support', country:'UAE', lang:'English', qa:'Dr. Jane Watson', overall:0, ncScore:30, cc:1, cb:1, caseNumber:'TS-1036', errors:[{t:'cc',attr:'Customer Profile',sub:'Wrong/Missing Customer ID'},{t:'cb',attr:'Ticket Creation',sub:'Wrong call type selected'}], ncAttrs:[], ccAttrs:[{attr:'Customer Profile',sub:'Wrong/Missing Customer ID'}], cbAttrs:[{attr:'Ticket Creation',sub:'Wrong call type selected'}] },
   ];
 
+  // Rich deterministic seed so dashboard/reports match the landing story (fake data only)
+  (function expandDemoEvals(){
+    const roster=[
+      ['Sarah Mitchell','James Mitchell','Tech Support','UAE','English'],['Mark Johnson','James Mitchell','Tech Support','UAE','English'],['Carlos Rivera','James Mitchell','Tech Support','UAE','English'],['Tom Wilson','James Mitchell','Tech Support','UAE','English'],
+      ['Emma Davis','Sofia Reyes','Telecom','Qatar','English'],['Chris Lee','Sofia Reyes','Telecom','Qatar','Arabic'],['Anna Brown','Sofia Reyes','Telecom','UAE','English'],['Nadia Hassan','Sofia Reyes','Telecom','Qatar','Arabic'],
+      ['Omar Farouq','Omar Nasser','Healthcare','Egypt','Arabic'],['Layla Bakr','Omar Nasser','Healthcare','Egypt','Arabic'],['Lina Mansour','Omar Nasser','Healthcare','Egypt','Arabic'],
+      ['David Chen','Lisa Chen','Tech Support','UAE','English'],['Alex Turner','Lisa Chen','Tech Support','UAE','English'],
+      ['Maya Patel','David Kim','Telecom','India','English'],['James Park','David Kim','Healthcare','India','English']
+    ];
+    const months=['May','Jun','Jul'];
+    const ccErr=[{t:'cc',attr:'Customer Profile',sub:'Wrong/Missing Customer ID'},{t:'cc',attr:'Wrong Information',sub:'Incorrect process information'}];
+    const cbErr=[{t:'cb',attr:'Ticket Creation',sub:'No ticket created'}];
+    const ncErr=[{t:'nc',attr:'Tone of Voice',sub:'Sounding hesitant'},{t:'nc',attr:'Active Listening',sub:'Interrupting caller'}];
+    for(let i=0;i<120;i++){
+      const r=roster[i%roster.length];
+      const day=1+(i%28), mon=months[Math.floor(i/45)%3];
+      const kind=i%17===0?'cc':(i%23===0?'cb':(i%5===0?'nc':'pass'));
+      const overall=kind==='cc'||kind==='cb'?0:(kind==='nc'?82+(i%7):90+(i%10));
+      evals.push({uid:'dx'+String(i+1).padStart(3,'0'),date:day+' '+mon+' 2026',time:String(8+(i%9)).padStart(2,'0')+':'+String((i*7)%60).padStart(2,'0'),agent:r[0],tl:r[1],proj:r[2],country:r[3],lang:r[4],qa:'Dr. Jane Watson',overall:overall,ncScore:kind==='nc'?16:24,cc:kind==='cc'?1:0,cb:kind==='cb'?1:0,caseNumber:'DM-'+(2000+i),errors:kind==='cc'?[ccErr[i%2]]:(kind==='cb'?cbErr:(kind==='nc'?ncErr:[])),ncAttrs:kind==='nc'?ncErr:[],ccAttrs:kind==='cc'?[ccErr[i%2]]:[],cbAttrs:kind==='cb'?cbErr:[]});
+    }
+  })();
+
   const coaching = [
     { id:'c001', date:'15 Jul 2026', agent:'Mark Johnson', tl:'James Mitchell', project:'Tech Support', country:'UAE', caseNumber:'TS-1042', qaAuthor:'Dr. Jane Watson', errorType:'cc', priority:'HIGH', label:'CC Error', hasCC:true, hasCB:false, hasNC:false, ccAttrs:[{attr:'Customer Profile',sub:'Wrong/Missing Customer ID'}], cbAttrs:[], ncAttrs:[], qaComment:'Agent verified customer using wrong field. Must confirm Customer ID before proceeding.', tlResponse:'', tlStatus:'', agentComment:'', agentAck:false, status:'pending_tl', closedDate:'' },
     { id:'c002', date:'14 Jul 2026', agent:'Emma Davis', tl:'Sofia Reyes', project:'Telecom', country:'Qatar', caseNumber:'TL-0893', qaAuthor:'Dr. Jane Watson', errorType:'cb', priority:'HIGH', label:'CB Error', hasCC:false, hasCB:true, hasNC:false, ccAttrs:[], cbAttrs:[{attr:'Ticket Creation',sub:'No ticket created'}], ncAttrs:[], qaComment:'Call ended without creating a ticket. This is a critical business error.', tlResponse:'Acknowledged. Will coach agent today.', tlStatus:'accepted', agentComment:'I understand. Will ensure ticket is always created.', agentAck:true, status:'closed', closedDate:'14 Jul 2026' },
@@ -11599,6 +11632,11 @@ function updateCalibBadge() {
     localStorage.setItem(DEMO_COACH_KEY, JSON.stringify(coaching));
     localStorage.setItem(DEMO_OP_KEY, JSON.stringify(ops));
     localStorage.setItem('demo_version', '2.5');
+    // Seed runs after initial storage load, so reload it into memory now
+    try { if (typeof loadFromStorage === 'function') loadFromStorage(); } catch(e) {}
+    try { if (typeof loadCoaching === 'function') loadCoaching(); } catch(e) {}
+    try { if (typeof updateHomeKPIs === 'function') updateHomeKPIs(); } catch(e) {}
+    try { if (typeof renderDashboard === 'function') renderDashboard(); } catch(e) {}
   } catch(e) {}
 })();
 </script>

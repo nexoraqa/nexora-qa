@@ -29,8 +29,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;height:64px;display:flex;ali
 
 /* HERO */
 .hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 6% 80px;position:relative;overflow:hidden;}
-.hero-glow{position:absolute;top:20%;left:50%;transform:translateX(-50%);width:600px;height:400px;background:radial-gradient(ellipse,rgba(232,162,61,.08) 0%,transparent 70%);pointer-events:none;}
-.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;}
+.hero-glow{position:absolute;top:8%;left:50%;transform:translateX(-50%);width:min(600px,90vw);height:260px;background:radial-gradient(ellipse,rgba(232,162,61,.05) 0%,transparent 70%);pointer-events:none;z-index:0;}
+.hero-grid{position:absolute;inset:0;z-index:0;background-image:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;}
 .hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(18,183,106,.08);border:1px solid rgba(18,183,106,.2);border-radius:999px;padding:6px 16px;font-size:12px;font-weight:600;color:var(--green);margin-bottom:28px;position:relative;z-index:1;}
 .live-dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:blink 2s infinite;}
 @keyframes blink{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(18,183,106,.5);}50%{opacity:.6;box-shadow:0 0 0 5px rgba(18,183,106,0);}}
@@ -197,6 +197,12 @@ footer{border-top:1px solid var(--border);padding:40px 6%;}
   .trust-div{display:none;}
   .trust-inner{justify-content:center;}
   footer .foot-links{display:none;}
+  .hero{padding:100px 5% 56px;}
+  .hero-glow{width:90vw;height:180px;top:4%;opacity:.5;}
+  .hero h1{font-size:32px;letter-spacing:-.5px;}
+  .hero-mock-body{grid-template-columns:1fr 1fr;padding:14px;}
+  .nav-cta{padding:8px 12px;font-size:12px;}
+  .logo{font-size:15px;}
 }
 </style>
 </head>
@@ -233,6 +239,7 @@ footer{border-top:1px solid var(--border);padding:40px 6%;}
       <span class="en">🚀 Request a Demo</span>
       <span class="ar">🚀 اطلب عرضاً تجريبياً</span>
     </a>
+    <a href="/demo" class="btn-o"><span class="en">▶ Try Live Demo</span><span class="ar">▶ جرّب العرض المباشر</span></a>
     <a href="#features" class="btn-o">
       <span class="en">Explore Features →</span>
       <span class="ar">← استكشف المميزات</span>
@@ -244,7 +251,7 @@ footer{border-top:1px solid var(--border);padding:40px 6%;}
       <div class="hm-dot" style="background:#FF5F57;"></div>
       <div class="hm-dot" style="background:#FEBC2E;"></div>
       <div class="hm-dot" style="background:#28C840;"></div>
-      <div class="hm-url">nexoraqa.com · Manager Dashboard</div>
+      <div class="hm-url">nexora-qa.vercel.app/demo · Manager Dashboard</div>
     </div>
     <div class="hero-mock-body">
       <div class="hm-card"><div class="hm-n" style="color:var(--gold);">1,240</div><div class="hm-l"><span class="en">Total Evals</span><span class="ar">إجمالي التقييمات</span></div></div>
@@ -390,7 +397,7 @@ footer{border-top:1px solid var(--border);padding:40px 6%;}
       <div id="cmpBody"></div>
       <div class="price-row">
         <div class="cmp-label" style="font-size:13px;font-weight:700;color:#fff;"><span class="en">Cost / user / month</span><span class="ar">التكلفة / مستخدم / شهر</span></div>
-        <div class="price-tag" style="color:var(--gold);">—</div>
+        <div class="price-tag" style="color:var(--gold);">QAR 35</div>
         <div class="price-tag" style="color:var(--muted);">$35+</div>
         <div class="price-tag" style="color:var(--muted);">$$$</div>
         <div class="price-tag" style="color:var(--muted);">$$$</div>
@@ -426,6 +433,25 @@ footer{border-top:1px solid var(--border);padding:40px 6%;}
   </div>
 </section>
 
+<!-- ── PILOT & PRICING ── -->
+<section class="sec" id="pricing">
+  <div class="sec-inner">
+    <span class="sec-tag"><span class="en">Pilot Offer</span><span class="ar">عرض التجربة</span></span>
+    <div class="sec-h"><span class="en">Try it free. Pay only if quality improves.</span><span class="ar">جرّبه مجاناً. ادفع فقط إذا تحسنت الجودة.</span></div>
+    <p class="sec-sub"><span class="en">Free 14–30 day pilot for up to 20 agents, one project, setup and training included. We agree success criteria before we start — evaluation coverage, coaching closure, and score trend.</span><span class="ar">تجربة مجانية 14–30 يوماً حتى 20 موظفاً، مشروع واحد، مع الإعداد والتدريب. نتفق على معايير النجاح قبل البدء.</span></p>
+    <div class="feat-grid">
+      <div class="feat-card"><div class="feat-t">🇶🇦 Qatar</div><div class="feat-d"><strong style="color:#fff;font-size:22px;">QAR 35</strong> / agent / month after pilot</div></div>
+      <div class="feat-card"><div class="feat-t">🇩🇿 Algeria</div><div class="feat-d"><strong style="color:#fff;font-size:22px;">1,200 DZD</strong> / agent / month after pilot</div></div>
+      <div class="feat-card"><div class="feat-t"><span class="en">Pilot includes</span><span class="ar">التجربة تشمل</span></div><div class="feat-d"><span class="en">Scorecard setup, agent/TL/QA accounts, coaching workflow, weekly report, feedback session.</span><span class="ar">إعداد بطاقة التقييم، حسابات الموظفين والمشرفين، سير التدريب، تقرير أسبوعي.</span></div></div>
+    </div>
+    <div class="prob-card" style="margin-top:18px;">
+      <div class="prob-t"><span class="en">🔒 Security &amp; your data — honestly</span><span class="ar">🔒 الأمان وبياناتك — بصراحة</span></div>
+      <div class="prob-d"><span class="en">Today Nexora QA runs as a web app with role-based PIN access (Manager / QA / Team Lead / Agent) and stores evaluation data in a Google Sheet controlled for your pilot. That is simple and transparent, but it is not yet enterprise SSO or a dedicated backend database — we will tell you exactly where pilot data lives, who can access it, and export or delete it at pilot end on request. Do not put sensitive customer recordings or personal data into the demo; the demo uses fake data only.</span><span class="ar">حالياً يعمل نيكسورا QA كتطبيق ويب بصلاحيات حسب الدور ويخزن بيانات التقييم في Google Sheet مخصص لتجربتك. هذا بسيط وشفاف، لكنه ليس بعد SSO مؤسسياً أو قاعدة بيانات خلفية مخصصة — سنوضح لك مكان البيانات ومن يصل إليها، ونصدّرها أو نحذفها عند نهاية التجربة عند الطلب. لا تضع بيانات حساسة في العرض التجريبي؛ بياناته وهمية فقط.</span></div>
+    </div>
+    <div style="margin-top:28px;display:flex;gap:14px;flex-wrap:wrap;"><a href="/demo" class="btn-g"><span class="en">▶ Try Live Demo</span><span class="ar">▶ جرّب العرض</span></a><a href="#form" class="btn-o"><span class="en">Start Free Pilot →</span><span class="ar">ابدأ التجربة المجانية ←</span></a></div>
+  </div>
+</section>
+
 <!-- ── FAQ ── -->
 <section class="sec sec-alt">
   <div class="sec-inner" style="max-width:800px;margin:0 auto;">
@@ -438,7 +464,7 @@ footer{border-top:1px solid var(--border);padding:40px 6%;}
           <span class="ar">هل هو مجاني؟ ما التكلفة الفعلية؟</span>
           <div class="faq-icon">+</div>
         </div>
-        <div class="faq-a"><div class="faq-a-inner"><span class="en">Pricing is customized based on your team size, number of projects, and support requirements. Request a demo and we'll put together a proposal tailored to your operation.</span><span class="ar">التسعير مخصص بناءً على حجم فريقك وعدد المشاريع ومتطلبات الدعم. اطلب عرضاً تجريبياً وسنعد لك اقتراحاً مخصصاً لعمليتك.</span></div></div>
+        <div class="faq-a"><div class="faq-a-inner"><span class="en">Start with a free 14–30 day pilot for up to 20 agents. After the pilot: Qatar QAR 35/agent/month, Algeria 1,200 DZD/agent/month. Setup and training are included during the pilot.</span><span class="ar">ابدأ بتجربة مجانية 14–30 يوماً حتى 20 موظفاً. بعد التجربة: قطر 35 ريال/موظف/شهر، الجزائر 1,200 دج/موظف/شهر. الإعداد والتدريب مشمولان أثناء التجربة.</span></div></div>
       </div>
       <div class="faq-item">
         <div class="faq-q" onclick="toggleFaq(this)">
@@ -484,7 +510,7 @@ footer{border-top:1px solid var(--border);padding:40px 6%;}
         </div>
         <div class="fg-half">
           <div class="fg"><label><span class="en">Work Email *</span><span class="ar">البريد الإلكتروني *</span></label><input type="email" name="email" required placeholder="you@company.com"></div>
-          <div class="fg"><label><span class="en">WhatsApp / Phone *</span><span class="ar">واتساب / هاتف *</span></label><input type="tel" name="phone" required placeholder="+1 234 567 890"></div>
+          <div class="fg"><label><span class="en">WhatsApp / Phone (optional)</span><span class="ar">واتساب / هاتف *</span></label><input type="tel" name="phone" placeholder="+1 234 567 890"></div>
         </div>
         <div class="fg-half">
           <div class="fg">
