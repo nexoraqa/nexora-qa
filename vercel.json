@@ -1,28 +1,30 @@
 {
-  "rewrites": [
-    {
-      "source": "/",
-      "destination": "/nexora_landing.html"
-    },
-    {
-      "source": "/app",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/app/:path*",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/nexora-landing",
-      "destination": "/nexora_landing.html"
-    },
-    {
-      "source": "/nexora-presentation",
-      "destination": "/nexora_presentation.html"
-    },
-    {
-      "source": "/demo",
-      "destination": "/demo.html"
-    }
-  ]
+  "rewrites": {
+    "beforeFiles": [
+      {
+        "source": "/",
+        "destination": "/nexora_landing.html"
+      },
+      {
+        "source": "/app",
+        "destination": "/index.html"
+      },
+      {
+        "source": "/app/:path*",
+        "destination": "/index.html"
+      },
+      {
+        "source": "/nexora-landing",
+        "destination": "/nexora_landing.html"
+      },
+      {
+        "source": "/nexora-presentation",
+        "destination": "/nexora_presentation.html"
+      },
+      {
+        "source": "/demo",
+        "destination": "/demo.html"
+      }
+    ]
+  }
 }
