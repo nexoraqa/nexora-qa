@@ -2,7 +2,11 @@
   "rewrites": {
     "beforeFiles": [
       {
-        "source": "/",
+        "source": "/landing",
+        "destination": "/nexora_landing.html"
+      },
+      {
+        "source": "/nexora-landing",
         "destination": "/nexora_landing.html"
       },
       {
@@ -12,10 +16,6 @@
       {
         "source": "/app/:path*",
         "destination": "/index.html"
-      },
-      {
-        "source": "/nexora-landing",
-        "destination": "/nexora_landing.html"
       },
       {
         "source": "/nexora-presentation",
